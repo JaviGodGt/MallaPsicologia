@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Curricular - Psicología Clínica</title>
+    <meta name="description" content="Mapa curricular interactivo para la Licenciatura en Psicología Clínica.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        /* Soft UI / Neumorphism effect for a clean clinical look */
+        .soft-shadow {
+            box-shadow: 6px 6px 14px 0 rgba(0, 0, 0, 0.04),
+                        -8px -8px 18px 0 rgba(255, 255, 255, 1);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased min-h-screen flex flex-col">
+
+    <!-- Header & Progress Bar -->
+    <header class="sticky top-0 z-50 bg-slate-50/80 backdrop-blur-xl border-b border-slate-200/50 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-600 soft-shadow border border-teal-100">
+                        <!-- Icono relacionado con salud/psicología -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">Expediente Académico</h1>
+                        <p class="text-sm font-medium text-slate-500">Licenciatura en Psicología Clínica</p>
+                    </div>
+                </div>
+
+                <div class="flex-1 max-w-2xl w-full">
+                    <div class="flex justify-between items-end mb-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Progreso de la carrera</span>
+                            <div class="text-lg font-extrabold text-teal-600" id="progress-text">0 / 44 Cursos</div>
+                        </div>
+                        <div class="text-sm font-semibold text-slate-600 text-right max-w-[65%]" id="motivational-message">
+                            <!-- Message injected via JS -->
+                        </div>
+                    </div>
+                    <div class="h-4 w-full bg-slate-200/70 rounded-full overflow-hidden soft-shadow">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-400 to-teal-500 rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        
+        <!-- Grid de los 10 ciclos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-x-8 gap-y-12" id="curriculum-container">
+            <!-- Courses injected via JS -->
+        </div>
+
+    </main>
+
+    <footer class="mt-auto py-8 text-center text-slate-400 text-sm font-medium border-t border-slate-200/60 bg-white">
+        <p>Diseñado con enfoque clínico para la Facultad de Psicología.</p>
+    </footer>
+
+    <script>
+        const mallaPsicologia = [
+            // Primer Ciclo
+            { id: "100", nombre: "FILOSOFÍA", semestre: 1 },
+            { id: "101", nombre: "DESARROLLO HUMANO Y PROFESIONAL", semestre: 1 },
+            { id: "102", nombre: "BIOLOGIA HUMANA", semestre: 1 },
+            { id: "103", nombre: "SOCIOLOGÍA GENERAL", semestre: 1 },
+
+            // Segundo Ciclo
+            { id: "104", nombre: "ANTROPOLOGIA GENERAL", semestre: 2 },
+            { id: "105", nombre: "LOGICA FORMAL", semestre: 2 },
+            { id: "106", nombre: "PSICOLOGIA GENERAL", semestre: 2 },
+            { id: "107", nombre: "METODOLOGIA DE LA INVESTIGACIÓN", semestre: 2 },
+
+            // Tercer Ciclo
+            { id: "108", nombre: "ANATOMIA Y FISIOLOGIA DEL SISTEMA NERVIOSO", semestre: 3 },
+            { id: "109", nombre: "ESTADÍSTICA FUNDAMENTAL", semestre: 3 },
+            { id: "110", nombre: "PSICOLOGÍA EVOLUTIVA DEL NIÑO Y DEL ADOLESCENTE", semestre: 3 },
+            { id: "111", nombre: "SEMIOLOGIA PSICOLOGICA", semestre: 3 },
+
+            // Cuarto Ciclo
+            { id: "112", nombre: "PSICOMETRIA I", semestre: 4 },
+            { id: "113", nombre: "TEORIAS DE LA PERSONALIDAD", semestre: 4 },
+            { id: "114", nombre: "ESTADÍSTICA APLICADA A LA PSICOLOGÍA", semestre: 4 },
+            { id: "115", nombre: "PSICOLOGÍA EVOLUTIVA DEL ADULTO", semestre: 4 },
+
+            // Quinto Ciclo
+            { id: "116", nombre: "PSICOMETRIA II", semestre: 5 },
+            { id: "117", nombre: "PSICOLOGÍA DEL DEPORTE Y LA RECREACION", semestre: 5 },
+            { id: "118", nombre: "PSICOLOGÍA SOCIAL", semestre: 5 },
+            { id: "119", nombre: "NEUROFISIOLOGIA", semestre: 5 },
+
+            // Sexto Ciclo
+            { id: "120", "nombre": "PSICOLOGÍA CLINICA", semestre: 6 },
+            { id: "121", "nombre": "INTRODUCCION A LA PSICOLOGÍA FORENSE", semestre: 6 },
+            { id: "122", "nombre": "INTRODUCCION A LA PSICOLOGÍA INDUSTRIAL", semestre: 6 },
+            { id: "123", "nombre": "FUNDAMENTOS DE INFORMÁTICA", semestre: 6 },
+
+            // Septimo Ciclo
+            { id: "124", "nombre": "SISTEMAS DE PSICOTERAPIAS", semestre: 7 },
+            { id: "125", "nombre": "PSICONEUROENDOCRINOLOGIA", semestre: 7 },
+            { id: "126", "nombre": "PSICOPATOLOGIA DEL ADULTO I", semestre: 7 },
+            { id: "127", "nombre": "PSICOPATOLOGIA DEL NIÑO Y DEL ADOLESCENTE", semestre: 7 },
+            { id: "128", "nombre": "FUNDAMENTOS TEORICOS DE LA TERAPIA", semestre: 7 },
+
+            // Octavo Ciclo
+            { id: "129", "nombre": "PROCESO TERAPEUTICO ANALITICO", semestre: 8 },
+            { id: "130", "nombre": "TÉCNICAS DE MODIFICACION DE CONDUCTAS", semestre: 8 },
+            { id: "131", "nombre": "PSICOPATOLOGIA DEL ADULTO II", semestre: 8 },
+            { id: "132", "nombre": "PSICOTERAPIA DEL NIÑO Y DEL ADOLESCENTE", semestre: 8 },
+            { id: "133", "nombre": "PSICOMETRIA III", semestre: 8 },
+
+            // Noveno Ciclo
+            { id: "134", "nombre": "FUNDAMENTOS DE PSICOFARMACOLOGIA", semestre: 9 },
+            { id: "135", "nombre": "ELABORACIÓN DE TRABAJO DE GRADUACIÓN I", semestre: 9 },
+            { id: "136", "nombre": "PSICOEDUCACION EN TRASTORNOS MENTALES", semestre: 9 },
+            { id: "137", "nombre": "PRACTICA I (NIÑOS Y ADOLESCENTES)", semestre: 9 },
+            { id: "138", "nombre": "MODELO PSICOTERAPEUTICO COGNITIVO", semestre: 9 },
+
+            // Decimo Ciclo
+            { id: "139", "nombre": "MODELO PSICOTERAPEUTICO HUMANISTICO", semestre: 10 },
+            { id: "140", "nombre": "PSICOTERAPIA DE GRUPO", semestre: 10 },
+            { id: "141", "nombre": "PSICOTERAPIA DE PAREJA Y FAMILIAR", semestre: 10 },
+            { id: "142", "nombre": "PRACTICA II (ADULTOS)", semestre: 10 },
+            { id: "143", "nombre": "ELABORACIÓN DE TRABAJO DE GRADUACIÓN II", semestre: 10 }
+        ];
+
+        const totalCourses = 44;
+        let approvedCourses = JSON.parse(localStorage.getItem('progresoPsicologia')) || [];
+
+        function renderCourses() {
+            const container = document.getElementById('curriculum-container');
+            container.innerHTML = '';
+
+            // Agrupar por semestre
+            const semesters = {};
+            mallaPsicologia.forEach(course => {
+                if (!semesters[course.semestre]) semesters[course.semestre] = [];
+                semesters[course.semestre].push(course);
+            });
+
+            for (let i = 1; i <= 10; i++) {
+                if (!semesters[i]) continue;
+                
+                const semesterCol = document.createElement('div');
+                semesterCol.className = 'flex flex-col gap-4';
+                
+                // Cabecera del ciclo
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'flex items-center gap-3 mb-1 px-1';
+                
+                const badge = document.createElement('span');
+                badge.className = 'flex items-center justify-center w-8 h-8 rounded-xl bg-slate-200 text-slate-600 font-extrabold text-sm soft-shadow';
+                badge.textContent = i;
+                
+                const title = document.createElement('h2');
+                title.className = 'text-lg font-bold text-slate-700 tracking-tight';
+                title.textContent = `Ciclo ${i}`;
+
+                headerDiv.appendChild(badge);
+                headerDiv.appendChild(title);
+                semesterCol.appendChild(headerDiv);
+
+                // Contenedor de cursos
+                const coursesDiv = document.createElement('div');
+                coursesDiv.className = 'flex flex-col gap-4';
+
+                semesters[i].forEach(course => {
+                    const isApproved = approvedCourses.includes(course.id);
+                    const courseCard = document.createElement('button');
+                    
+                    // Clases base (Soft UI)
+                    let baseClasses = 'group relative w-full p-4 rounded-[1.25rem] text-left transition-all duration-300 ease-in-out border-2 focus:outline-none min-h-[90px] flex flex-col justify-center';
+                    
+                    if (isApproved) {
+                        baseClasses += ' bg-teal-500 border-teal-500 text-white shadow-[0_10px_20px_-10px_rgba(20,184,166,0.6)] transform scale-[1.02]';
+                    } else {
+                        baseClasses += ' bg-white border-white text-slate-400 soft-shadow hover:-translate-y-1 hover:border-teal-100 hover:text-teal-600';
+                    }
+                    
+                    courseCard.className = baseClasses;
+                    courseCard.onclick = () => toggleCourse(course.id);
+                    
+                    courseCard.innerHTML = `
+                        <div class="flex justify-between items-start mb-1.5">
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest ${isApproved ? 'text-teal-100' : 'text-slate-300 group-hover:text-teal-400/70'}">Cód. ${course.id}</span>
+                            ${isApproved ? `<svg class="w-5 h-5 text-teal-100 animate-[pulse_2s_ease-in-out_infinite]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>` : ''}
+                        </div>
+                        <h3 class="font-bold text-[13px] leading-snug w-[95%]">${course.nombre}</h3>
+                    `;
+                    
+                    coursesDiv.appendChild(courseCard);
+                });
+                
+                semesterCol.appendChild(coursesDiv);
+                container.appendChild(semesterCol);
+            }
+            
+            updateProgress();
+        }
+
+        function toggleCourse(id) {
+            const index = approvedCourses.indexOf(id);
+            if (index > -1) {
+                approvedCourses.splice(index, 1); // Quitar si ya está aprobado
+            } else {
+                approvedCourses.push(id); // Agregar si no lo está
+            }
+            localStorage.setItem('progresoPsicologia', JSON.stringify(approvedCourses));
+            renderCourses();
+        }
+
+        function updateProgress() {
+            const count = approvedCourses.length;
+            const progressPercentage = (count / totalCourses) * 100;
+            
+            document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+            document.getElementById('progress-text').textContent = `${count} / ${totalCourses} Cursos`;
+            
+            const messageEl = document.getElementById('motivational-message');
+            if (count === 0) {
+                messageEl.textContent = 'El primer paso es el más importante. ¡Inicia tu camino clínico!';
+            } else if (progressPercentage < 25) {
+                messageEl.textContent = 'Excelente inicio. Estás construyendo las bases de la salud mental.';
+            } else if (progressPercentage < 50) {
+                messageEl.textContent = 'Avanzando firme. Tu dedicación y esfuerzo transformarán vidas.';
+            } else if (progressPercentage < 75) {
+                messageEl.textContent = '¡Más de la mitad! Eres un futuro gran profesional de la psicología.';
+            } else if (progressPercentage < 100) {
+                messageEl.textContent = '¡La recta final! Un último esfuerzo para alcanzar tu meta.';
+            } else {
+                messageEl.textContent = '¡Felicidades! Has completado tu formación teórica con éxito.';
+            }
+        }
+
+        // Inicializar al cargar
+        document.addEventListener('DOMContentLoaded', renderCourses);
+    </script>
+</body>
+</html>
